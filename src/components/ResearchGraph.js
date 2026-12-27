@@ -1,6 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "../styles/ResearchGraph.css";
 import { buildGraph, layoutGraph, topicNodeId } from "../lib/researchGraph";
+import {
+  paperLabelProps,
+  rootLabelY,
+  ROOT_RADIUS,
+  TOPIC_HALO,
+  TOPIC_RADIUS,
+} from "../lib/graphLabels";
 
 const WIDE = { width: 860, height: 460, padding: 60 };
 const NARROW = { width: 340, height: 620, padding: 56 };
@@ -8,31 +15,10 @@ const ROOT_LABEL = "Human-Centered AI";
 const NARROW_QUERY = "(max-width: 600px)";
 // Mouse/trackpad devices highlight on hover; touch devices pin on tap instead.
 const HOVER_QUERY = "(hover: hover) and (pointer: fine)";
-const TOPIC_RADIUS = 11;
 // Soft colour wash behind each topic cluster (radius in viewBox units).
 const GLOW_RADIUS = { wide: 150, narrow: 90 };
 const PAPER_RADIUS = 6;
-const ROOT_RADIUS = 5;
-const PAPER_LABEL_OFFSET = 14;
 const LINE_HEIGHT = 14;
-
-// Paper labels sit outside the ring, anchored away from the centre so they
-// never run back across the links. On narrow screens there is no room beside
-// the ring, so labels are always centred above or below the node instead.
-function paperLabelProps(angle, isNarrow) {
-  const cos = Math.cos(angle);
-  const sin = Math.sin(angle);
-  if (isNarrow) {
-    return { x: 0, y: sin < 0 ? -12 : 20, textAnchor: "middle", above: sin < 0 };
-  }
-  const anchor = cos > 0.35 ? "start" : cos < -0.35 ? "end" : "middle";
-  return {
-    x: cos * PAPER_LABEL_OFFSET,
-    y: sin * PAPER_LABEL_OFFSET + (sin > 0.35 ? 10 : sin < -0.35 ? -2 : 4),
-    textAnchor: anchor,
-    above: sin < -0.35,
-  };
-}
 
 function useMediaQuery(queryString, fallback) {
   const query = useMemo(
@@ -168,6 +154,8 @@ const ResearchGraph = ({ publications, topics, onSelectPaper }) => {
     [layout],
   );
 
+  const topicNodes = layout.nodes.filter((n) => n.kind === "topic");
+
   const activeId = hoverId || pinnedId;
   const active = connectedIds(activeId, layout.links);
   const isDimmed = (id) => active !== null && !active.has(id);
@@ -271,7 +259,7 @@ const ResearchGraph = ({ publications, topics, onSelectPaper }) => {
                   aria-hidden="true"
                 >
                   <circle r={ROOT_RADIUS} />
-                  <text y={ROOT_RADIUS + 16} textAnchor="middle">
+                  <text y={rootLabelY(node, topicNodes)} textAnchor="middle">
                     {node.label}
                   </text>
                 </g>
@@ -297,7 +285,7 @@ const ResearchGraph = ({ publications, topics, onSelectPaper }) => {
                 onKeyDown={onKeyDown(node)}
               >
                 <circle className="rg-hit" r={radius + 12} />
-                {isTopic && <circle className="rg-halo" r={radius + 7} />}
+                {isTopic && <circle className="rg-halo" r={radius + TOPIC_HALO} />}
                 <circle className="rg-dot" r={radius} />
                 {isTopic && !isNarrow && (
                   <text
