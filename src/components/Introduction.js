@@ -42,6 +42,12 @@ const Introduction = () => {
           gap between how people actually think and behave and how AI systems
           represent them.
         </p>
+        <p>
+          Lately, I have been most interested in{" "}
+          <strong>human simulation</strong>: how to use LLMs to simulate
+          people, and what it takes to do it well, so that simulated people
+          think and behave like the real people they stand in for.
+        </p>
         <p className="intro-detail">
           Concretely, I work on (1) <strong>theory-driven user modeling</strong>{" "}
           that brings established frameworks—such as the Theory of Planned
@@ -49,8 +55,10 @@ const Introduction = () => {
           models how users' context shifts over time (DyCon, NeurIPS 2026); (2){" "}
           <strong>value-based user understanding</strong>—whether LLMs can infer
           the deeper human values behind people's choices rather than merely
-          matching surface preferences, and whether that understanding
-          transfers to new contexts (PALETTE, CIKM 2026); and (3) the broader{" "}
+          matching surface preferences, whether that understanding transfers
+          to new contexts (PALETTE, CIKM 2026), and how showing users an
+          agent's value-based interpretations can help align the two
+          (ValueLoop, CHI 2027); and (3) the broader{" "}
           <strong>LLM–human alignment</strong> problem, including how LLMs can
           mislead the people they talk to (CHI 2026): how do we make AI
           faithfully reflect users when users themselves cannot always
@@ -69,13 +77,14 @@ const Introduction = () => {
 
         <div className="research-interests">
           <p>
-            <strong>Research interests:</strong> Human-Centered AI, LLM
-            Alignment, Human Values, Personalization, LLM-based User Modeling
+            <strong>Research interests:</strong> Human Simulation,
+            Human-Centered AI, LLM Alignment, Human Values, Personalization,
+            LLM-based User Modeling
           </p>
         </div>
 
         <p className="projects-pointer">
-          Ongoing work, including projects not yet published, is on the{" "}
+          Plain-language summaries of my papers are on the{" "}
           <Link to="/projects">Projects</Link> page.
         </p>
       </div>
