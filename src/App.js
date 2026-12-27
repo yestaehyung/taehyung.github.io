@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import './App.css';
 import Header from './components/Header';
@@ -51,7 +51,7 @@ function ProjectsPage() {
 
 function App() {
   return (
-    <Router>
+    <>
       <div className="App">
         <Header />
         <div className="container">
@@ -63,7 +63,7 @@ function App() {
         </div>
       </div>
       <Analytics />
-    </Router>
+    </>
   );
 }
 

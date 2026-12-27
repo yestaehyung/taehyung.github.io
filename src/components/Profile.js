@@ -6,7 +6,13 @@ const Profile = () => {
   return (
     <div className="profile">
       <div className="profile-image">
-        <img src={`${process.env.PUBLIC_URL}/images/profile.jpg`} alt="Taehyung Noh" />
+        <img
+          src={`${process.env.PUBLIC_URL}/images/profile-web.jpg`}
+          alt="Taehyung Noh"
+          width="200"
+          height="200"
+          fetchPriority="high"
+        />
       </div>
       <h1>Taehyung Noh (노태형)</h1>
       <p className="position">Ph.D. Student @ Hanyang University</p>

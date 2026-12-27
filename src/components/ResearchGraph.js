@@ -1,4 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import "../styles/ResearchGraph.css";
 import { buildGraph, layoutGraph, topicNodeId } from "../lib/researchGraph";
 import {
@@ -21,23 +28,20 @@ const PAPER_RADIUS = 6;
 const LINE_HEIGHT = 14;
 
 function useMediaQuery(queryString, fallback) {
-  const query = useMemo(
-    () =>
-      typeof window !== "undefined" && window.matchMedia
-        ? window.matchMedia(queryString)
-        : null,
+  const subscribe = useCallback(
+    (onChange) => {
+      const query = window.matchMedia?.(queryString);
+      if (!query) return () => {};
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
     [queryString],
   );
-  const [matches, setMatches] = useState(query ? query.matches : fallback);
-
-  useEffect(() => {
-    if (!query) return undefined;
-    const onChange = (e) => setMatches(e.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, [query]);
-
-  return matches;
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia?.(queryString)?.matches ?? fallback,
+    () => fallback,
+  );
 }
 
 // Node ids connected to the active node, including itself. null = no focus.

@@ -15,7 +15,7 @@ section[id] {
 }
 
 body {
-  font-family: "Google Sans Flex", "SUIT", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Google Sans Flex", "Google Sans Flex Fallback", "SUIT", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.6;
   color: #333;
   background-color: #fff;
@@ -116,9 +116,9 @@ ul li {
 }
 
 /*
- * Entrance. Content is split into semantic chunks and staggered rather than
- * fading in as one block. `backwards` fill keeps each chunk at its `from` state
- * during its delay, so nothing flashes before its turn.
+ * Entrance. Only the home page sections below the intro fade in; the first
+ * screen paints immediately. `backwards` fill keeps each section at its `from`
+ * state during its delay, so nothing flashes before its turn.
  */
 @keyframes fade-up {
   from {
@@ -131,26 +131,12 @@ ul li {
   }
 }
 
-.left-column,
-.right-column,
-.full-width-section {
+.main-content ~ .full-width-section {
   animation: fade-up 0.45s cubic-bezier(0.2, 0, 0, 1) backwards;
 }
 
-.left-column {
-  animation-delay: 0ms;
-}
-
-.right-column {
-  animation-delay: 90ms;
-}
-
-.full-width-section {
-  animation-delay: 180ms;
-}
-
 .full-width-section + .full-width-section {
-  animation-delay: 270ms;
+  animation-delay: 90ms;
 }
 
 @media (max-width: 768px) {

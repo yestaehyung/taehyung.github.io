@@ -34,7 +34,7 @@
   transition-property: color, background-color, box-shadow, transform;
   transition-duration: 0.2s, 0.2s, 0.2s, 0.15s;
   transition-timing-function: ease;
-  font-family: "Google Sans Flex", "SUIT", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Google Sans Flex", "Google Sans Flex Fallback", "SUIT", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .filter-button:hover {

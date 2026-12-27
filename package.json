@@ -20,8 +20,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "REACT_APP_BUILD_DATE=$(TZ=Asia/Seoul date +%F) react-scripts build",
-    "postbuild": "cp build/index.html build/404.html",
+    "build": "REACT_APP_BUILD_DATE=$(TZ=Asia/Seoul date +%F) sh -c 'react-scripts build && node scripts/prerender.js'",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
@@ -47,6 +46,7 @@
   },
   "jest": {
     "moduleNameMapper": {
+      "^@vercel/analytics/react$": "<rootDir>/node_modules/@vercel/analytics/dist/react/index.js",
       "^react-router-dom$": "<rootDir>/node_modules/react-router-dom/dist/index.js",
       "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js"
     }

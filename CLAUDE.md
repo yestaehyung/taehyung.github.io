@@ -20,7 +20,7 @@ The `gh-pages` branch holds an old GitHub Pages snapshot at https://yestaehyung.
 Single-page React app (Create React App, React 19) — academic personal website.
 
 ### Routing (`src/App.js`)
-Uses **BrowserRouter** with clean URLs. SPA fallback: `vercel.json` rewrites all paths to `/index.html` on Vercel; a `postbuild` script copies `index.html` to `404.html` for the legacy GitHub Pages snapshot. `public/index.html` contains a small script that redirects legacy `/#/path` hash URLs to `/path`.
+Uses **BrowserRouter** with clean URLs. `npm run build` ends with `scripts/prerender.js`, which writes the rendered HTML of `/` and `/projects` into `build/` and keeps the empty shell as `app.html` (and `404.html` for GitHub Pages). `vercel.json` rewrites every other path to `/app.html`. `src/index.js` hydrates only when the URL is exactly a prerendered page; with a query string it renders from scratch. Components must render the same on the server: read browser state through `useSyncExternalStore` with a server snapshot (`src/App.hydration.test.js` checks this). A new route needs an entry in `PAGES` there. `public/index.html` contains a small script that redirects legacy `/#/path` hash URLs to `/path`.
 - `/` — `HomePage`: two-column top (`Profile` / `Introduction`), then full-width `ResearchGraph` and `Publications`
 - `/projects` — `ProjectsList` (`src/components/ProjectsList.js`): a research-article index styled like the paper pages (warm palette from `public/paper-kit/paper.css`). One card per project with a plain-language headline linking to its static page, filterable by topic (`?topic=um`). `?project=<slug>` scrolls to and flashes a card; older desktop links (`?folder=…&project=…`) still work because `folder` is ignored. Publications entries link there via a "Details" badge
 
@@ -44,7 +44,7 @@ Each paper page lives in `public/<venue><yy>-<name>/index.html` (e.g. `public/ne
 Sources live in `video/<name>/` (HTML scenes drawn by `video/engine/engine.js`; shared pieces such as chat bubbles, bars, and line charts in `video/engine/kit.js`). Render with `python3 video/engine/render.py <name> --out public/<page>/static/video/<name>.mp4 --workers 8`, or `--stills <dir> --times …` to check frames. Each page embeds its video above FIG. 01. Use absolute asset paths (`/<page>/static/…`) in paper pages: relative ones break when the URL has no trailing slash.
 
 ### Static assets
-Profile image at `public/images/profile.jpg`, project images at `public/images/projects/`, CV PDF at `public/CV_Taehyung/main.pdf`. Reference via `process.env.PUBLIC_URL`. Each component has a matching CSS file in `src/styles/`.
+Profile image at `public/images/profile.jpg` (link previews) and its compressed copy `profile-web.jpg` (shown on the page; regenerate both together), Google Sans Flex at `public/fonts/` (cached for a year, so rename the file when it changes), project images at `public/images/projects/`, CV PDF at `public/CV_Taehyung/main.pdf`. Reference via `process.env.PUBLIC_URL`. Each component has a matching CSS file in `src/styles/`.
 
 ## Git Conventions
 
